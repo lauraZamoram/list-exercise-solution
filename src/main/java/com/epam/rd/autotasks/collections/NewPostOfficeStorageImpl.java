@@ -25,9 +25,16 @@ public class NewPostOfficeStorageImpl implements NewPostOfficeStorage {
      */
     public NewPostOfficeStorageImpl(Collection<Box> boxes) {
         // place your code here
-        if (boxes == null || boxes.contains(null)) {
+        if (boxes == null) {
             throw new NullPointerException();
         }
+
+        for (Box box : boxes) {
+            if (box == null) {
+                throw new NullPointerException();
+            }
+        }
+
         parcels = new LinkedList<>();
         parcels.addAll(boxes);
     }
@@ -63,9 +70,16 @@ public class NewPostOfficeStorageImpl implements NewPostOfficeStorage {
     @Override
     public boolean acceptAllBoxes(Collection<Box> boxes) {
         // place your code here
-        if (boxes == null || boxes.contains(null)) {
+        if (boxes == null) {
             throw new NullPointerException();
         }
+
+        for (Box box : boxes) {
+            if (box == null) {
+                throw new NullPointerException();
+            }
+        }
+
         return parcels.addAll(boxes);
     }
 
@@ -83,14 +97,21 @@ public class NewPostOfficeStorageImpl implements NewPostOfficeStorage {
     @Override
     public boolean carryOutBoxes(Collection<Box> boxes) {
         // place your code here
-        if (boxes == null || boxes.contains(null)) {
+        if (boxes == null) {
             throw new NullPointerException();
         }
+
+        for (Box box : boxes) {
+            if (box == null) {
+                throw new NullPointerException();
+            }
+        }
+
         List<Box> removedBoxes = new LinkedList<>();
         Iterator<Box> parcIterator = boxes.iterator();
         while (parcIterator.hasNext()) {
             Box current = parcIterator.next();
-            if (parcels.contains(current)) {
+            if (parcels.equals(current)) {
                 removedBoxes.add(current);
             }
         }
@@ -152,41 +173,42 @@ public class NewPostOfficeStorageImpl implements NewPostOfficeStorage {
      * Selects all parcels whose cost is greater than the parameter value.
      *
      * @param cost the cost of a box
-     * @return  a List that contains all founded parcels.
-     * @throws NullPointerException if the parameter is {@code null}.
+     * @return a List that contains all founded parcels.
+     * @throws NullPointerException     if the parameter is {@code null}.
      * @throws IllegalArgumentException if the parameter is less than zero.
      * @see NewPostOfficeStorage#searchBoxes(Predicate)
      */
     @Override
     public List<Box> getAllCostGreaterThan(BigDecimal cost) {
         // place your code here
-        if (cost == null ) {
+        if (cost == null) {
             throw new NullPointerException();
         }
-        if (cost.compareTo(BigDecimal.ZERO)<0) {
+        if (cost.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException();
         }
         Predicate<Box> predicate = new Predicate<Box>() {
             @Override
             public boolean test(Box box) {
-                return box.getCost().compareTo(cost) > 0 ;
+                return box.getCost().compareTo(cost) > 0;
             }
         };
         return searchBoxes(predicate);
     }
 
-      /**
-     * Selects all parcels whose volume is greater than or equal to the parameter value.
+    /**
+     * Selects all parcels whose volume is greater than or equal to the parameter
+     * value.
      *
      * @param volume the volume of a box
-     * @return  a List that contains all founded parcels.
+     * @return a List that contains all founded parcels.
      * @throws IllegalArgumentException if the parameter is less than zero.
      * @see NewPostOfficeStorage#searchBoxes(Predicate)
      */
     @Override
     public List<Box> getAllVolumeGreaterOrEqual(double volume) {
         // place your code here
-       if (volume <= 0) {
+        if (volume < 0) {
             throw new IllegalArgumentException();
         }
         Predicate<Box> predicate = new Predicate<Box>() {
@@ -230,10 +252,12 @@ public class NewPostOfficeStorageImpl implements NewPostOfficeStorage {
     /**
      * Updates the {@code office} field in each box of this storage.
      *
-     * @param predicate represents a predicate (boolean-valued function) of one argument.
+     * @param predicate       represents a predicate (boolean-valued function) of
+     *                        one argument.
      * @param newOfficeNumber the office number to set.
-     * @throws NullPointerException if {@code boxes} the predicate is null.
-     * @throws IllegalArgumentException if {@code newOfficeNumber} is negative or equals to zero.
+     * @throws NullPointerException     if {@code boxes} the predicate is null.
+     * @throws IllegalArgumentException if {@code newOfficeNumber} is negative or
+     *                                  equals to zero.
      */
     @Override
     public void updateOfficeNumber(Predicate<Box> predicate, int newOfficeNumber) {
@@ -241,12 +265,12 @@ public class NewPostOfficeStorageImpl implements NewPostOfficeStorage {
         if (predicate == null) {
             throw new NullPointerException();
         }
-        if (newOfficeNumber <=0) {
+        if (newOfficeNumber <= 0) {
             throw new IllegalArgumentException();
         }
         ListIterator<Box> iterator = parcels.listIterator();
         while (iterator.hasNext()) {
-            Box current =iterator.next();
+            Box current = iterator.next();
             if (predicate.test(current)) {
                 current.setOfficeNumber(newOfficeNumber);
             }
